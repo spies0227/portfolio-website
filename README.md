@@ -1,20 +1,31 @@
 # spies0227 — Developer Portfolio
 
-A responsive static portfolio hosted with GitHub Pages.
+Responsive static developer portfolio for GitHub Pages.
 
-## Files
+## Website files
 
-- `site/index.html` — page content and structure
-- `site/styles.css` — responsive styling
-- `site/script.js` — mobile navigation and current year
-- `.github/workflows/pages.yml` — automatic GitHub Pages deployment on pushes to `main`
+The published site is served directly from the repository root:
 
-## Deployment
+- `index.html` — homepage
+- `styles.css` — responsive styling
+- `script.js` — mobile navigation and footer year
+- `.nojekyll` — disables Jekyll processing
 
-In repository Settings → Pages, select **GitHub Actions** as the build and deployment source. Pushes to `main` will deploy the `site/` directory.
+## Enable GitHub Pages
 
-Website URL: https://spies0227.github.io/portfolio-website/
+In this repository, open **Settings → Pages**:
 
-## Customize
+1. Under **Build and deployment → Source**, select **Deploy from a branch**.
+2. Select branch **main**.
+3. Select folder **/(root)**.
+4. Click **Save**.
 
-Edit files in `site/` to update the website. Review public project descriptions and links before sharing.
+The site URL is:
+
+https://spies0227.github.io/portfolio-website/
+
+## Updating the site
+
+Edit `index.html`, `styles.css`, or `script.js` in the repository root. GitHub Pages will publish updates from the `main` branch.
+
+This repository uses the built-in branch publishing method and does not require a GitHub Actions deployment workflow.
