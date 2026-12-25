@@ -21,16 +21,30 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Download website files from the public repository
+        env:
+          SITE_BRANCH: main
+        run: |
+          set -euo pipefail
+          mkdir -p site
+          for file in index.html styles.css script.js; do
+            echo "Downloading site/$file"
+            curl --fail --silent --show-error --location --retry 3 --retry-delay 2 \
+              "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${SITE_BRANCH}/site/${file}" \
+              --output "site/${file}"
+            test -s "site/${file}"
+          done
+          echo "Website files downloaded:"
+          ls -lh site
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+
       - name: Upload website files
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./site
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
