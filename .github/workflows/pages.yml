@@ -21,18 +21,37 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Download website files from the public repository
+      - name: Download website files through the GitHub Contents API
         env:
+          GH_TOKEN: ${{ github.token }}
           SITE_BRANCH: main
         run: |
           set -euo pipefail
           mkdir -p site
           for file in index.html styles.css script.js; do
             echo "Downloading site/$file"
+            response="$(mktemp)"
             curl --fail --silent --show-error --location --retry 3 --retry-delay 2 \
-              "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${SITE_BRANCH}/site/${file}" \
-              --output "site/${file}"
-            test -s "site/${file}"
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/site/${file}?ref=${SITE_BRANCH}" \
+              --output "$response"
+            python3 - "$response" "site/$file" <<'PY'
+          import base64
+          import json
+          import pathlib
+          import sys
+
+          source = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          if source.get("type") != "file" or not source.get("content"):
+              raise SystemExit(f"GitHub API did not return file content for {sys.argv[2]}")
+          content = base64.b64decode(source["content"])
+          if not content:
+              raise SystemExit(f"Downloaded file is empty: {sys.argv[2]}")
+          pathlib.Path(sys.argv[2]).write_bytes(content)
+          PY
+            rm -f "$response"
           done
           echo "Website files downloaded:"
           ls -lh site
