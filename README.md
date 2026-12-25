@@ -11,14 +11,11 @@ The published site is served directly from the repository root:
 - `script.js` — mobile navigation and footer year
 - `.nojekyll` — disables Jekyll processing
 
-## Enable GitHub Pages
+## Publishing configuration
 
-In this repository, open **Settings → Pages**:
-
-1. Under **Build and deployment → Source**, select **Deploy from a branch**.
-2. Select branch **main**.
-3. Select folder **/(root)**.
-4. Click **Save**.
+- Source: **Deploy from a branch**
+- Branch: **main**
+- Folder: **/(root)**
 
 The site URL is:
 
@@ -26,6 +23,6 @@ https://spies0227.github.io/portfolio-website/
 
 ## Updating the site
 
-Edit `index.html`, `styles.css`, or `script.js` in the repository root. GitHub Pages will publish updates from the `main` branch.
+Edit `index.html`, `styles.css`, or `script.js` in the repository root. GitHub Pages republishes updates from the `main` branch.
 
-This repository uses the built-in branch publishing method and does not require a GitHub Actions deployment workflow.
+This repository uses GitHub's built-in branch publishing method and does not require a custom GitHub Actions deployment workflow.
